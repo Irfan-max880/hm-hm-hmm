@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kadapa Movie Invite 🎬</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      min-width: 300px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    #yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    #yes:hover {
+      background: #45a049;
+    }
+
+    #no {
+      background: #f44336;
+      color: white;
+    }
+
+    #no:hover {
+      background: #d32f2f;
+    }
+
+    /* Hidden extra step buttons */
+    #extra, #final-yes, #final-no {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1 id="title">Will you come to Kadapa for movie? 🎬</h1>
+    <p id="subtitle">Please please please 🙏</p>
+    <div class="buttons" id="button-box">
+      <button id="yes">Yeah absolutely 😍</button>
+      <button id="no">No I never 😡</button>
+    </div>
+
+    <!-- Hidden follow-up buttons -->
+    <div id="extra">
+      <button id="ok">Okay fine I'll come 😊</button>
+      <button id="no-no">No no no! ❌</button>
+    </div>
+
+    <div id="final-yes">
+      <button id="forgive">Okay re I'll come 🤗</button>
+      <button id="never">No never, ye kabhi nii hogaa 🚫</button>
+    </div>
+  </div>
+
+  <script>
+    const title = document.getElementById("title");
+    const subtitle = document.getElementById("subtitle");
+    const buttonBox = document.getElementById("button-box");
+    const extraBox = document.getElementById("extra");
+    const finalYes = document.getElementById("final-yes");
+
+    // Step 1
+    document.getElementById("yes").addEventListener("click", () => {
+      title.textContent = "Hehehe I never allow u to Kadapa town 😁";
+      subtitle.textContent = "";
+      buttonBox.style.display = "none";
+    });
+
+    document.getElementById("no").addEventListener("click", () => {
+      title.textContent = "Please you have to come 🥺";
+      subtitle.textContent = "";
+      buttonBox.style.display = "none";
+      extraBox.style.display = "block";
+    });
+
+    // Step 2
+    document.getElementById("ok").addEventListener("click", () => {
+      title.textContent = "Hehehe I never allow u to Kadapa town 😁";
+      subtitle.textContent = "";
+      extraBox.style.display = "none";
+    });
+
+    document.getElementById("no-no").addEventListener("click", () => {
+      title.textContent = "No no no! 🙅";
+      subtitle.textContent = "";
+      extraBox.style.display = "none";
+      finalYes.style.display = "block";
+    });
+
+    // Step 3
+    document.getElementById("forgive").addEventListener("click", () => {
+      title.textContent = "Hehehe I never allow u to Kadapa town 😁";
+      subtitle.textContent = "";
+      finalYes.style.display = "none";
+    });
+
+    const neverBtn = document.getElementById("never");
+    neverBtn.addEventListener("mouseover", () => {
+      // Move button randomly on hover
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+      neverBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
